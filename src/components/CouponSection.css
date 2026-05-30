@@ -1,0 +1,218 @@
+.coupon-card-wrapper {
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all var(--transition-normal);
+}
+
+.coupon-card-wrapper:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-color-active);
+}
+
+.coupon-section-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Coupon input box layout */
+.coupon-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.coupon-input-wrapper {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.coupon-input-wrapper input {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  transition: all var(--transition-normal);
+}
+
+.coupon-input-wrapper input::placeholder {
+  text-transform: none;
+  color: var(--text-placeholder);
+}
+
+.coupon-input-wrapper input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.btn-apply-coupon {
+  padding: 0.65rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius-md);
+  color: #ffffff;
+  background-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-apply-coupon:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2);
+}
+
+.coupon-feedback {
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: fadeIn var(--transition-fast);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+/* Predefined coupon option cards list */
+.coupon-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.coupon-option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  background-color: var(--bg-card);
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.coupon-option-card:hover {
+  border-color: var(--border-color-active);
+  background-color: var(--bg-canvas);
+}
+
+/* Radio button styles */
+.coupon-card-radio {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25rem;
+}
+
+.coupon-card-radio input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.custom-radio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  background-color: #ffffff;
+  transition: all var(--transition-normal);
+}
+
+.coupon-option-card:hover .custom-radio {
+  border-color: var(--border-color-active);
+}
+
+/* Selected state modifications */
+.coupon-option-card.selected {
+  border-color: var(--primary);
+  background-color: rgba(59, 130, 246, 0.03);
+  box-shadow: var(--shadow-sm);
+}
+
+.coupon-option-card.selected .custom-radio {
+  border-color: var(--primary);
+  background-color: #ffffff;
+}
+
+.coupon-option-card.selected .custom-radio::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-full);
+  background-color: var(--primary);
+}
+
+/* Coupon Details styling */
+.coupon-card-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.coupon-code-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.coupon-code-badge {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  padding: 0.15rem 0.6rem;
+  background-color: rgba(15, 23, 42, 0.05);
+  border: 1px dashed rgba(15, 23, 42, 0.2);
+  border-radius: var(--border-radius-sm);
+}
+
+.coupon-meta-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #7c2d12;
+  background-color: #ffedd5;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--border-radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.coupon-discount-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.coupon-description-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}

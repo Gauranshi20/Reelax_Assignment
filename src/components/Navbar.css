@@ -1,0 +1,291 @@
+.navbar-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+.navbar-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex: 1;
+  max-width: 600px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.navbar-search {
+  flex: 1;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-placeholder);
+  pointer-events: none;
+  transition: var(--transition-fast);
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  border-radius: var(--border-radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-canvas);
+  font-size: 0.9rem;
+  transition: var(--transition-normal);
+  color: var(--text-primary);
+}
+
+.search-input-wrapper input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.search-input-wrapper input:focus {
+  border-color: var(--primary);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-glow);
+}
+
+.search-input-wrapper input:focus + .search-icon {
+  color: var(--primary);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.navbar-search-mobile {
+  display: none;
+}
+
+/* Yellow Upgrade button */
+.btn-upgrade {
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius-full);
+  color: #78350f;
+  background: linear-gradient(135deg, #fef08a 0%, var(--secondary) 100%);
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.btn-upgrade:hover {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-hover) 100%);
+  box-shadow: 0 6px 15px rgba(245, 158, 11, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-upgrade:active {
+  transform: translateY(0);
+}
+
+.upgrade-star {
+  font-size: 0.95rem;
+}
+
+/* Blue Create Campaign button */
+.btn-campaign {
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--border-radius-full);
+  color: #ffffff;
+  background: linear-gradient(135deg, #60a5fa 0%, var(--primary) 100%);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.btn-campaign:hover {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-campaign:active {
+  transform: translateY(0);
+}
+
+/* User Profile */
+.user-profile {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.user-profile:hover {
+  transform: scale(1.05);
+}
+
+.user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--border-color);
+}
+
+.user-profile:hover .user-avatar {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  background-color: var(--success);
+  border: 2px solid #ffffff;
+  border-radius: var(--border-radius-full);
+}
+
+/* Hamburger menu button */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.hamburger-menu span {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all var(--transition-normal);
+}
+
+/* Tablet Responsive (<= 1024px) */
+@media (max-width: 1024px) {
+  .navbar-left {
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Responsive (<= 768px) */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0.75rem 1rem;
+  }
+  
+  .navbar-left {
+    max-width: fit-content;
+  }
+  
+  .navbar-left .navbar-search {
+    display: none; /* Hide primary search input on mobile */
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  /* Hamburger Active Animation */
+  .hamburger-menu.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .navbar-right {
+    position: fixed;
+    top: 61px;
+    right: 0;
+    width: 280px;
+    height: calc(100vh - 61px);
+    background-color: var(--bg-card);
+    border-left: 1px solid var(--border-color);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+    box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.05);
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+  }
+
+  .navbar-right.mobile-open {
+    transform: translateX(0);
+  }
+
+  .navbar-search-mobile {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .navbar-search-mobile .search-input-wrapper input {
+    border-radius: var(--border-radius-md);
+  }
+
+  .btn-upgrade, .btn-campaign {
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .user-profile {
+    align-self: center;
+    margin-top: 1rem;
+    width: 50px;
+    height: 50px;
+  }
+}
